@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mintgum Labs</title>
+<meta name="claude:search" content="Home page for Mintgum Labs, a company site with a mint green and bubblegum pink look. It has a hero with an illustrated bubble and lab flask, a short about section, what the lab makes, how it works, and a contact footer. Also known as a landing page or company homepage.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e9fbf3,#06231c);--ink:light-dark(#073b2e,#e9fbf3);--mint:#2fd6a3;--deep:#0b6b52;--pink:#ff4fa0;--card:light-dark(#fff,#0c3427);--mute:light-dark(#2f6455,#a9d9c9)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,"Trebuchet MS",sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(40px,7vw,76px);font-weight:700}
+h2{font-size:clamp(30px,4.5vw,48px);font-weight:600}
+h3{font-size:22px;font-weight:600}
+p{margin:0;max-width:62ch}
+a{color:inherit}
+.band{padding-block:clamp(44px,7vw,96px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:auto}
+nav{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px max(5vw,16px);background:var(--bg);border-bottom:2px solid var(--ink)}
+nav b{font:700 24px Fredoka,sans-serif;display:flex;align-items:center;gap:8px}
+nav b i{width:22px;height:22px;border-radius:50%;background:var(--pink);box-shadow:inset -4px -4px 0 #c2307a}
+nav div{display:flex;gap:6px;flex-wrap:wrap}
+nav a{text-decoration:none;font-weight:500;padding:10px 14px;border-radius:99px;min-height:44px;display:inline-flex;align-items:center}
+nav a:hover,nav a:focus-visible{background:var(--mint);color:#052e23;outline:none}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 26px;border-radius:99px;background:var(--pink);color:#fff;font:600 18px Fredoka,sans-serif;text-decoration:none;border:2px solid #052e23;box-shadow:4px 4px 0 #052e23;transition:transform .15s,box-shadow .15s}
+.btn:hover,.btn:focus-visible{transform:translate(2px,2px);box-shadow:2px 2px 0 #052e23;outline:none}
+.btn.alt{background:#fff;color:#052e23}
+.hero{background:var(--mint);color:#052e23;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:32px;align-items:center}
+.hero p{font-size:19px;margin:20px 0 28px;color:#073b2e}
+.hero .row{display:flex;gap:14px;flex-wrap:wrap}
+.hero svg{width:100%;height:auto;display:block}
+.bubble{animation:float 5s ease-in-out infinite;transform-origin:center}
+.b2{animation-delay:-2s}
+@keyframes float{50%{transform:translateY(-14px)}}
+@media(prefers-reduced-motion:reduce){.bubble{animation:none}html{scroll-behavior:auto}}
+.strip{background:var(--pink);color:#fff;font:600 22px Fredoka,sans-serif;overflow:hidden;white-space:nowrap;padding:14px 0}
+.strip span{display:inline-block;padding-inline:22px}
+.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:40px;align-items:start}
+.about p+p{margin-top:16px}
+.about .big{font:600 clamp(22px,2.6vw,30px)/1.25 Fredoka,sans-serif}
+.make{background:var(--deep);color:#e9fbf3}
+.make h2{margin-bottom:36px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px}
+.card{background:var(--card);color:var(--ink);border:2px solid #052e23;border-radius:24px;padding:28px;box-shadow:6px 6px 0 #052e23}
+.card .ic{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;margin-bottom:18px;background:var(--mint)}
+.card:nth-child(2) .ic{background:var(--pink)}
+.card:nth-child(3) .ic{background:#ffe066}
+.card .ic svg{width:30px;height:30px;stroke:#052e23;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.card p{margin-top:10px;color:var(--mute)}
+.how h2{margin-bottom:36px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:0;border-top:4px solid var(--ink)}
+.step{padding:24px 24px 8px 0}
+.step b{font:700 clamp(56px,7vw,88px)/1 Fredoka,sans-serif;color:var(--pink);display:block}
+.step h3{margin:8px 0 6px}
+.step p{color:var(--mute)}
+.cta{background:var(--pink);color:#fff;text-align:center}
+.cta h2{max-width:16ch;margin:0 auto 18px}
+.cta p{margin:0 auto 28px;color:#fff}
+.cta .btn{background:#fff;color:#052e23}
+footer{background:#052e23;color:#e9fbf3;padding:32px max(5vw,16px);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:15px}
+footer b{font:700 22px Fredoka,sans-serif}
+@media(max-width:800px){.hero .wrap,.about .wrap{grid-template-columns:minmax(0,1fr)}nav div a:not(.keep){display:none}}
+</style>
+</head>
+<body>
+<nav>
+  <b><i></i>Mintgum Labs</b>
+  <div><a href="#about">About</a><a href="#make">What we make</a><a href="#how">How we work</a><a class="keep" href="#contact">Contact</a></div>
+</nav>
+
+<header class="band hero">
+  <div class="wrap">
+    <div>
+      <h1>Fresh ideas, blown big.</h1>
+      <p>Mintgum Labs is a small lab that turns curious experiments into things people actually enjoy using. Cool, sweet and a little bit stretchy.</p>
+      <div class="row"><a class="btn" href="#contact">Say hello</a><a class="btn alt" href="#make">See what we make</a></div>
+    </div>
+    <svg viewBox="0 0 520 440" role="img" aria-label="A lab flask and floating pink bubblegum bubbles">
+      <ellipse cx="260" cy="408" rx="190" ry="16" fill="#073b2e" opacity=".18"/>
+      <path d="M215 120h90v90l92 150c14 24-3 48-30 48H153c-27 0-44-24-30-48l92-150z" fill="#fff" stroke="#052e23" stroke-width="6" stroke-linejoin="round"/>
+      <path d="M160 320h200l38 62c10 18-2 32-22 32H144c-20 0-32-14-22-32z" fill="#ff4fa0" stroke="#052e23" stroke-width="6" stroke-linejoin="round"/>
+      <path d="M200 120h120" stroke="#052e23" stroke-width="12" stroke-linecap="round"/>
+      <path d="M232 156v52" stroke="#2fd6a3" stroke-width="10" stroke-linecap="round" opacity=".7"/>
+      <circle cx="215" cy="350" r="9" fill="#fff" opacity=".8"/><circle cx="260" cy="368" r="6" fill="#fff" opacity=".8"/><circle cx="305" cy="345" r="7" fill="#fff" opacity=".8"/>
+      <g class="bubble"><circle cx="262" cy="70" r="46" fill="#ff4fa0" stroke="#052e23" stroke-width="6"/><path d="M236 58a30 30 0 0 1 22-20" stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none"/></g>
+      <g class="bubble b2"><circle cx="420" cy="160" r="30" fill="#fff" stroke="#052e23" stroke-width="6"/><path d="M404 152a18 18 0 0 1 13-12" stroke="#2fd6a3" stroke-width="6" stroke-linecap="round" fill="none"/></g>
+      <g class="bubble"><circle cx="96" cy="190" r="24" fill="#ffe066" stroke="#052e23" stroke-width="6"/></g>
+      <g class="bubble b2"><circle cx="440" cy="60" r="14" fill="#ff4fa0" stroke="#052e23" stroke-width="5"/></g>
+    </svg>
+  </div>
+</header>
+
+<div class="strip" aria-hidden="true"><span>Curious</span><span>✦</span><span>Playful</span><span>✦</span><span>Well made</span><span>✦</span><span>Curious</span><span>✦</span><span>Playful</span><span>✦</span><span>Well made</span><span>✦</span><span>Curious</span><span>✦</span><span>Playful</span></div>
+
+<section class="band about" id="about">
+  <div class="wrap">
+    <h2>A lab that likes to chew things over.</h2>
+    <div>
+      <p class="big">We start small, test fast, and keep what tastes right.</p>
+      <p>Mintgum Labs is a team that builds, tries and refines. We care about clear design, honest work and products with a bit of personality.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band make" id="make">
+  <div class="wrap">
+    <h2>What we make</h2>
+    <div class="grid">
+      <article class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6L4.5 19a2 2 0 0 0 1.7 3h11.6a2 2 0 0 0 1.7-3L14 9V3"/></svg></div>
+        <h3>Experiments</h3>
+        <p>Quick prototypes that test an idea before it grows into something bigger.</p>
+      </article>
+      <article class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="3"/><path d="M8 21h8M12 18v3"/></svg></div>
+        <h3>Products</h3>
+        <p>Polished tools and apps designed to feel simple, friendly and fast.</p>
+      </article>
+      <article class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .8-4.4 4.2 1.1 6L12 16.7 6.7 19.6l1.1-6L3.4 9.4l6-.8z"/></svg></div>
+        <h3>Collaborations</h3>
+        <p>Working alongside other teams and makers to bring new ideas to life.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band how" id="how">
+  <div class="wrap">
+    <h2>How we work</h2>
+    <div class="steps">
+      <div class="step"><b>1</b><h3>Mix</h3><p>Gather ideas, questions and a few wild guesses.</p></div>
+      <div class="step"><b>2</b><h3>Test</h3><p>Build something small and see what people think.</p></div>
+      <div class="step"><b>3</b><h3>Stretch</h3><p>Grow what works and drop what doesn't.</p></div>
+      <div class="step"><b>4</b><h3>Pop</h3><p>Ship it, learn from it, start again.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band cta" id="contact">
+  <h2>Got something to chew on?</h2>
+  <p>We'd love to hear about it. Reach out and let's see what we can blow up together.</p>
+  <a class="btn" href="#contact">Get in touch</a>
+</section>
+
+<footer>
+  <b>Mintgum Labs</b>
+  <span>© 2026 Mintgum Labs. All rights reserved.</span>
+</footer>
+</body>
+</html>
