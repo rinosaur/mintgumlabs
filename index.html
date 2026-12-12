@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mintgumlabs</title>
-<meta name="claude:search" content="Home page for Mintgumlabs, an AI lab, a company site with a mint green and bubblegum pink look. It has a single screen with a headline and an interactive pie chart of gum flavors that expands on hover. Also known as a landing page or company homepage.">
+<meta name="claude:search" content="Home page for Mintgumlabs, an AI lab, a company site with a mint green and bubblegum pink look. It has a single screen with a headline and a pack of gum on its side whose sticks, each named for a flavor, slide out on hover. Also known as a landing page or company homepage.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -33,13 +33,13 @@ nav i{width:22px;height:22px;border-radius:50%;background:var(--pink);box-shadow
 .hero p{font-size:19px;margin:20px 0 0;color:#073b2e}
 .hero .row{display:flex;gap:14px;flex-wrap:wrap}
 .pie{display:grid;gap:18px;justify-items:center}
-.pie svg{width:100%;max-width:420px;height:auto;display:block;overflow:visible}
-.sl{cursor:pointer;outline:none;transform-origin:200px 200px;transition:transform .25s cubic-bezier(.3,1.5,.5,1)}
-.sl path{stroke:#052e23;stroke-width:5;stroke-linejoin:round}
-.sl text{font:600 14px Fredoka,sans-serif;pointer-events:none;text-anchor:middle}
-.sl:hover,.sl:focus-visible,.sl.on{transform:translate(var(--tx),var(--ty)) scale(1.05)}
-.sl:focus-visible path{stroke:#fff;stroke-width:7}
-.info{width:100%;max-width:420px;min-height:104px;background:#fff;border:2px solid #052e23;border-radius:24px;box-shadow:5px 5px 0 #052e23;padding:18px 22px}
+.pie svg{width:100%;max-width:480px;height:auto;display:block;overflow:visible}
+.sl{cursor:pointer;outline:none;transition:transform .25s cubic-bezier(.3,1.5,.5,1)}
+.sl rect{stroke:#052e23;stroke-width:3.5}
+.sl text{font:600 16px Fredoka,sans-serif;pointer-events:none}
+.sl:hover,.sl:focus-visible,.sl.on{transform:translateX(26px)}
+.sl:focus-visible rect{stroke:#fff;stroke-width:5}
+.info{width:100%;max-width:480px;min-height:104px;background:#fff;border:2px solid #052e23;border-radius:24px;box-shadow:5px 5px 0 #052e23;padding:18px 22px}
 .info h3{display:flex;align-items:center;gap:10px}
 .info h3 i{width:18px;height:18px;border-radius:50%;border:2px solid #052e23;flex:none}
 .info p{margin:8px 0 0;font-size:17px;color:#073b2e}
@@ -84,7 +84,7 @@ footer b{font:700 22px Fredoka,sans-serif}
       <p>Mintgumlabs is an AI lab. We research, build and ship artificial intelligence that is useful, friendly and a little bit fun to use.</p>
     </div>
     <div class="pie">
-      <svg id="pie" viewBox="0 0 400 400" role="img" aria-label="A pie chart of gum flavors. Hover or focus a slice to learn more."></svg>
+      <svg id="pie" role="img" aria-label="A pack of gum on its side with ten sticks, each named for a flavor. Hover or focus a stick to learn more." viewBox="0 0 500 400"></svg>
       <div class="info" id="info" aria-live="polite"></div>
     </div>
   </div>
@@ -102,12 +102,9 @@ const F=[
 {n:'Grape',c:'#7a3fc0',t:'#fff'},
 {n:'Watermelon',c:'#ff6b81',t:'#052e23'},
 {n:'Strawberry',c:'#c9183f',t:'#fff'}];
-const svg=document.getElementById('pie'),info=document.getElementById('info'),N=F.length,R=150,C=200;
-const pt=(a,r)=>[C+r*Math.sin(a),C-r*Math.cos(a)];
-svg.innerHTML=F.map((f,i)=>{
-const a0=i/N*2*Math.PI,a1=(i+1)/N*2*Math.PI,m=(a0+a1)/2;
-const rot=m*180/Math.PI-90+(m>Math.PI?180:0);const [x0,y0]=pt(a0,R),[x1,y1]=pt(a1,R),[lx,ly]=pt(m,R*.6),[tx,ty]=pt(m,14);
-return `<g class="sl" tabindex="0" data-i="${i}" style="--tx:${(tx-C).toFixed(1)}px;--ty:${(ty-C).toFixed(1)}px"><path d="M${C} ${C}L${x0.toFixed(1)} ${y0.toFixed(1)}A${R} ${R} 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)}Z" fill="${f.c}"/><text transform="translate(${lx.toFixed(1)} ${ly.toFixed(1)}) rotate(${rot.toFixed(1)})" y="5" fill="${f.t}">${f.n}</text></g>`}).join('');
+const svg=document.getElementById('pie'),info=document.getElementById('info');
+const pack=`<g><rect x="20" y="22" width="262" height="356" rx="20" fill="#0b6b52" stroke="#052e23" stroke-width="5"/><rect x="74" y="22" width="40" height="356" fill="#ff4fa0" stroke="#052e23" stroke-width="5"/><rect x="266" y="22" width="16" height="356" fill="#094f3d" stroke="#052e23" stroke-width="5"/><path d="M274 32v336" stroke="#2fd6a3" stroke-width="3" stroke-dasharray="4 6"/><text transform="translate(190 200) rotate(-90)" text-anchor="middle" fill="#fff" font-family="Fredoka,sans-serif" font-weight="700" font-size="42">Mintgumlabs</text></g>`;
+svg.innerHTML=F.map((f,i)=>`<g class="sl" tabindex="0" data-i="${i}"><rect x="210" y="${34+i*34}" width="236" height="30" rx="5" fill="${f.c}"/><text x="298" y="${34+i*34+20.5}" fill="${f.t}">${f.n}</text></g>`).join('')+pack;
 const show=i=>{
 const f=F[i];
 svg.querySelectorAll('.sl').forEach((g,j)=>g.classList.toggle('on',j==i));
