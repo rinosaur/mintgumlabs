@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mintgumlabs</title>
-<meta name="claude:search" content="Home page for Mintgumlabs, an AI lab, a company site with a mint green and bubblegum pink look. It has a single screen with a headline and a pack of gum on its side whose sticks, each named for a flavor, slide out on hover. Also known as a landing page or company homepage.">
+<meta name="claude:search" content="Home page for Mintgumlabs, an AI lab, a company site with a mint green and bubblegum pink look. It has a single screen with a headline and a pack of gum on its side whose foil-wrapped sticks, each named for a flavor, slide out on hover. Also known as a landing page or company homepage.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -36,7 +36,8 @@ nav i{width:22px;height:22px;border-radius:50%;background:var(--pink);box-shadow
 .pie svg{width:100%;max-width:480px;height:auto;display:block;overflow:visible}
 .sl{cursor:pointer;outline:none;transition:transform .25s cubic-bezier(.3,1.5,.5,1)}
 .sl rect{stroke:#052e23;stroke-width:3.5}
-.sl text{font:600 16px Fredoka,sans-serif;pointer-events:none}
+.sl text{font:700 17px Fredoka,sans-serif;pointer-events:none;stroke:#052e23;stroke-width:3;stroke-linejoin:round;paint-order:stroke}
+.sl text.d{stroke-width:0}
 .sl:hover,.sl:focus-visible,.sl.on{transform:translateX(26px)}
 .sl:focus-visible rect{stroke:#fff;stroke-width:5}
 .info{width:100%;max-width:480px;min-height:104px;background:#fff;border:2px solid #052e23;border-radius:24px;box-shadow:5px 5px 0 #052e23;padding:18px 22px}
@@ -93,18 +94,20 @@ footer b{font:700 22px Fredoka,sans-serif}
 <script>{
 const F=[
 {n:'Bubblegum',c:'#ff4fa0',t:'#fff',d:'This flavor is all about fun and games.',u:'createshareplay.com'},
-{n:'Spearmint',c:'#0b6b52',t:'#fff'},
+{n:'Spearmint',k:1,c:'#0b6b52',t:'#fff'},
 {n:'Peppermint',c:'#fff',t:'#052e23'},
-{n:'Cinnamon',c:'#e8552b',t:'#fff'},
+{n:'Cinnamon',k:1,c:'#e8552b',t:'#fff'},
 {n:'Green Apple',c:'#8fd14f',t:'#052e23'},
-{n:'Blueberry',c:'#3b6fe0',t:'#fff'},
+{n:'Blueberry',k:1,c:'#3b6fe0',t:'#fff'},
 {n:'Pink Lemonade',c:'#ffb3d1',t:'#052e23'},
-{n:'Grape',c:'#7a3fc0',t:'#fff'},
+{n:'Grape',k:1,c:'#7a3fc0',t:'#fff'},
 {n:'Watermelon',c:'#ff6b81',t:'#052e23'},
-{n:'Strawberry',c:'#c9183f',t:'#fff'}];
+{n:'Strawberry',k:1,c:'#c9183f',t:'#fff'}];
 const svg=document.getElementById('pie'),info=document.getElementById('info');
 const pack=`<g><rect x="20" y="22" width="262" height="356" rx="20" fill="#0b6b52" stroke="#052e23" stroke-width="5"/><rect x="74" y="22" width="40" height="356" fill="#ff4fa0" stroke="#052e23" stroke-width="5"/><rect x="266" y="22" width="16" height="356" fill="#094f3d" stroke="#052e23" stroke-width="5"/><path d="M274 32v336" stroke="#2fd6a3" stroke-width="3" stroke-dasharray="4 6"/><text transform="translate(190 200) rotate(-90)" text-anchor="middle" fill="#fff" font-family="Fredoka,sans-serif" font-weight="700" font-size="42">Mintgumlabs</text></g>`;
-svg.innerHTML=F.map((f,i)=>`<g class="sl" tabindex="0" data-i="${i}"><rect x="210" y="${34+i*34}" width="236" height="30" rx="5" fill="${f.c}"/><text x="298" y="${34+i*34+20.5}" fill="${f.t}">${f.n}</text></g>`).join('')+pack;
+const defs=`<defs><linearGradient id="foil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7f9fb"/><stop offset=".45" stop-color="#c3cad1"/><stop offset=".6" stop-color="#eef1f3"/><stop offset="1" stop-color="#9ea7b0"/></linearGradient></defs>`;
+const foil=y=>`<path d="M232 ${y+3}l10 12M262 ${y+3}l-8 10M392 ${y+3}l10 12M420 ${y+27}l-8 -12" stroke="#fff" stroke-opacity=".75" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M428 ${y+2}v26" stroke="#7d868f" stroke-width="2"/><path d="M432 ${y+2}v26" stroke="#fff" stroke-opacity=".7" stroke-width="1.5"/>`;
+svg.innerHTML=defs+F.map((f,i)=>{const y=34+i*34;return `<g class="sl" tabindex="0" data-i="${i}"><rect x="210" y="${y}" width="236" height="30" rx="5" fill="url(#foil)"/>${foil(y)}<text x="298" y="${y+21}" fill="${f.c}"${f.k?' class="d"':''}>${f.n}</text></g>`}).join('')+pack;
 const show=i=>{
 const f=F[i];
 svg.querySelectorAll('.sl').forEach((g,j)=>g.classList.toggle('on',j==i));
