@@ -36,7 +36,7 @@ nav i{width:22px;height:22px;border-radius:50%;background:var(--pink);box-shadow
 .pie svg{width:100%;max-width:480px;height:auto;display:block;overflow:visible}
 .sl{cursor:pointer;outline:none;transition:transform .25s cubic-bezier(.3,1.5,.5,1)}
 .sl rect{stroke:#052e23;stroke-width:3.5}
-.sl text{font:700 17px Fredoka,sans-serif;pointer-events:none;stroke:#052e23;stroke-width:3;stroke-linejoin:round;paint-order:stroke}
+.sl text{font:700 19px Fredoka,sans-serif;pointer-events:none;stroke:#052e23;stroke-width:3;stroke-linejoin:round;paint-order:stroke}
 .sl text.d{stroke-width:0}
 .sl:hover,.sl:focus-visible,.sl.on{transform:translateX(26px)}
 .sl:focus-visible rect{stroke:#fff;stroke-width:5}
@@ -85,7 +85,7 @@ footer b{font:700 22px Fredoka,sans-serif}
       <p>Mintgumlabs is an AI lab. We research, build and ship artificial intelligence that is useful, friendly and a little bit fun to use.</p>
     </div>
     <div class="pie">
-      <svg id="pie" role="img" aria-label="A pack of gum on its side with ten sticks, each named for a flavor. Hover or focus a stick to learn more." viewBox="0 0 500 400"></svg>
+      <svg id="pie" role="img" aria-label="A pack of gum on its side with ten sticks, each named for a flavor. Hover or focus a stick to learn more." viewBox="0 0 500 484"></svg>
       <div class="info" id="info" aria-live="polite"></div>
     </div>
   </div>
@@ -104,10 +104,10 @@ const F=[
 {n:'Watermelon',c:'#ff6b81',t:'#052e23'},
 {n:'Strawberry',k:1,c:'#c9183f',t:'#fff'}];
 const svg=document.getElementById('pie'),info=document.getElementById('info');
-const pack=`<g><rect x="20" y="22" width="262" height="356" rx="20" fill="#0b6b52" stroke="#052e23" stroke-width="5"/><rect x="74" y="22" width="40" height="356" fill="#ff4fa0" stroke="#052e23" stroke-width="5"/><rect x="266" y="22" width="16" height="356" fill="#094f3d" stroke="#052e23" stroke-width="5"/><path d="M274 32v336" stroke="#2fd6a3" stroke-width="3" stroke-dasharray="4 6"/><text transform="translate(190 200) rotate(-90)" text-anchor="middle" fill="#fff" font-family="Fredoka,sans-serif" font-weight="700" font-size="42">Mintgumlabs</text></g>`;
+const pack=`<g><rect x="20" y="22" width="262" height="440" rx="20" fill="#0b6b52" stroke="#052e23" stroke-width="5"/><rect x="74" y="22" width="40" height="440" fill="#ff4fa0" stroke="#052e23" stroke-width="5"/><rect x="266" y="22" width="16" height="440" fill="#094f3d" stroke="#052e23" stroke-width="5"/><path d="M274 32v420" stroke="#2fd6a3" stroke-width="3" stroke-dasharray="4 6"/><text transform="translate(190 242) rotate(-90)" text-anchor="middle" fill="#fff" font-family="Fredoka,sans-serif" font-weight="700" font-size="42">Mintgumlabs</text></g>`;
 const defs=`<defs><linearGradient id="foil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7f9fb"/><stop offset=".45" stop-color="#c3cad1"/><stop offset=".6" stop-color="#eef1f3"/><stop offset="1" stop-color="#9ea7b0"/></linearGradient></defs>`;
-const foil=y=>`<path d="M232 ${y+3}l10 12M262 ${y+3}l-8 10M392 ${y+3}l10 12M420 ${y+27}l-8 -12" stroke="#fff" stroke-opacity=".75" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M428 ${y+2}v26" stroke="#7d868f" stroke-width="2"/><path d="M432 ${y+2}v26" stroke="#fff" stroke-opacity=".7" stroke-width="1.5"/>`;
-svg.innerHTML=defs+F.map((f,i)=>{const y=34+i*34;return `<g class="sl" tabindex="0" data-i="${i}"><rect x="210" y="${y}" width="236" height="30" rx="5" fill="url(#foil)"/>${foil(y)}<text x="298" y="${y+21}" fill="${f.c}"${f.k?' class="d"':''}>${f.n}</text></g>`}).join('')+pack;
+const foil=y=>`<path d="M232 ${y+4}l12 16M262 ${y+4}l-9 13M392 ${y+4}l12 16M420 ${y+34}l-10 -15" stroke="#fff" stroke-opacity=".75" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M428 ${y+3}v32" stroke="#7d868f" stroke-width="2"/><path d="M432 ${y+3}v32" stroke="#fff" stroke-opacity=".7" stroke-width="1.5"/>`;
+svg.innerHTML=defs+F.map((f,i)=>{const y=34+i*42;return `<g class="sl" tabindex="0" data-i="${i}"><rect x="210" y="${y}" width="236" height="38" rx="6" fill="url(#foil)"/>${foil(y)}<text x="298" y="${y+26}" fill="${f.c}"${f.k?' class="d"':''}>${f.n}</text></g>`}).join('')+pack;
 const show=i=>{
 const f=F[i];
 svg.querySelectorAll('.sl').forEach((g,j)=>g.classList.toggle('on',j==i));
