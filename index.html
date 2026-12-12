@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mintgumlabs</title>
-<meta name="claude:search" content="Home page for Mintgumlabs, an AI lab, a company site with a mint green and bubblegum pink look. It has a single screen with a headline and an illustrated lab flask with floating bubbles. Also known as a landing page or company homepage.">
+<meta name="claude:search" content="Home page for Mintgumlabs, an AI lab, a company site with a mint green and bubblegum pink look. It has a single screen with a headline and an interactive pie chart of gum flavors that expands on hover. Also known as a landing page or company homepage.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -32,11 +32,19 @@ nav i{width:22px;height:22px;border-radius:50%;background:var(--pink);box-shadow
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:32px;align-items:center}
 .hero p{font-size:19px;margin:20px 0 0;color:#073b2e}
 .hero .row{display:flex;gap:14px;flex-wrap:wrap}
-.hero svg{width:100%;height:auto;display:block}
-.bubble{animation:float 5s ease-in-out infinite;transform-origin:center}
-.b2{animation-delay:-2s}
-@keyframes float{50%{transform:translateY(-14px)}}
-@media(prefers-reduced-motion:reduce){.bubble{animation:none}html{scroll-behavior:auto}}
+.pie{display:grid;gap:18px;justify-items:center}
+.pie svg{width:100%;max-width:420px;height:auto;display:block;overflow:visible}
+.sl{cursor:pointer;outline:none;transform-origin:200px 200px;transition:transform .25s cubic-bezier(.3,1.5,.5,1)}
+.sl path{stroke:#052e23;stroke-width:5;stroke-linejoin:round}
+.sl text{font:600 15px Fredoka,sans-serif;pointer-events:none;text-anchor:middle}
+.sl:hover,.sl:focus-visible,.sl.on{transform:translate(var(--tx),var(--ty)) scale(1.05)}
+.sl:focus-visible path{stroke:#fff;stroke-width:7}
+.info{width:100%;max-width:420px;min-height:104px;background:#fff;border:2px solid #052e23;border-radius:24px;box-shadow:5px 5px 0 #052e23;padding:18px 22px}
+.info h3{display:flex;align-items:center;gap:10px}
+.info h3 i{width:18px;height:18px;border-radius:50%;border:2px solid #052e23;flex:none}
+.info p{margin:8px 0 0;font-size:17px;color:#073b2e}
+.info a{color:#d6177a;font-weight:600;text-underline-offset:3px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sl{transition:none}}
 .strip{background:var(--pink);color:#fff;font:600 22px Fredoka,sans-serif;overflow:hidden;white-space:nowrap;padding:14px 0}
 .strip span{display:inline-block;padding-inline:22px}
 .about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:40px;align-items:start}
@@ -75,20 +83,36 @@ footer b{font:700 22px Fredoka,sans-serif}
       <h1>AI that feels fresh.</h1>
       <p>Mintgumlabs is an AI lab. We research, build and ship artificial intelligence that is useful, friendly and a little bit fun to use.</p>
     </div>
-    <svg viewBox="0 0 520 440" role="img" aria-label="A lab flask and floating pink bubblegum bubbles">
-      <ellipse cx="260" cy="408" rx="190" ry="16" fill="#073b2e" opacity=".18"/>
-      <path d="M215 120h90v90l92 150c14 24-3 48-30 48H153c-27 0-44-24-30-48l92-150z" fill="#fff" stroke="#052e23" stroke-width="6" stroke-linejoin="round"/>
-      <path d="M160 320h200l38 62c10 18-2 32-22 32H144c-20 0-32-14-22-32z" fill="#ff4fa0" stroke="#052e23" stroke-width="6" stroke-linejoin="round"/>
-      <path d="M200 120h120" stroke="#052e23" stroke-width="12" stroke-linecap="round"/>
-      <path d="M232 156v52" stroke="#2fd6a3" stroke-width="10" stroke-linecap="round" opacity=".7"/>
-      <circle cx="215" cy="350" r="9" fill="#fff" opacity=".8"/><circle cx="260" cy="368" r="6" fill="#fff" opacity=".8"/><circle cx="305" cy="345" r="7" fill="#fff" opacity=".8"/>
-      <g class="bubble"><circle cx="262" cy="70" r="46" fill="#ff4fa0" stroke="#052e23" stroke-width="6"/><path d="M236 58a30 30 0 0 1 22-20" stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none"/></g>
-      <g class="bubble b2"><circle cx="420" cy="160" r="30" fill="#fff" stroke="#052e23" stroke-width="6"/><path d="M404 152a18 18 0 0 1 13-12" stroke="#2fd6a3" stroke-width="6" stroke-linecap="round" fill="none"/></g>
-      <g class="bubble"><circle cx="96" cy="190" r="24" fill="#ffe066" stroke="#052e23" stroke-width="6"/></g>
-      <g class="bubble b2"><circle cx="440" cy="60" r="14" fill="#ff4fa0" stroke="#052e23" stroke-width="5"/></g>
-    </svg>
+    <div class="pie">
+      <svg id="pie" viewBox="0 0 400 400" role="img" aria-label="A pie chart of gum flavors. Hover or focus a slice to learn more."></svg>
+      <div class="info" id="info" aria-live="polite"></div>
+    </div>
   </div>
 </header>
 
+<script>{
+const F=[
+{n:'Bubblegum',c:'#ff4fa0',t:'#fff',d:'This flavor is all about fun and games.',u:'createshareplay.com'},
+{n:'Spearmint',c:'#0b6b52',t:'#fff'},
+{n:'Peppermint',c:'#fff',t:'#052e23'},
+{n:'Cinnamon',c:'#e8552b',t:'#fff'},
+{n:'Lemon',c:'#ffe066',t:'#052e23'},
+{n:'Blueberry',c:'#3b6fe0',t:'#fff'}];
+const svg=document.getElementById('pie'),info=document.getElementById('info'),N=F.length,R=150,C=200;
+const pt=(a,r)=>[C+r*Math.sin(a),C-r*Math.cos(a)];
+svg.innerHTML=F.map((f,i)=>{
+const a0=i/N*2*Math.PI,a1=(i+1)/N*2*Math.PI,m=(a0+a1)/2;
+const [x0,y0]=pt(a0,R),[x1,y1]=pt(a1,R),[lx,ly]=pt(m,R*.66),[tx,ty]=pt(m,14);
+return `<g class="sl" tabindex="0" data-i="${i}" style="--tx:${(tx-C).toFixed(1)}px;--ty:${(ty-C).toFixed(1)}px"><path d="M${C} ${C}L${x0.toFixed(1)} ${y0.toFixed(1)}A${R} ${R} 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)}Z" fill="${f.c}"/><text x="${lx.toFixed(1)}" y="${(ly+6).toFixed(1)}" fill="${f.t}">${f.n}</text></g>`}).join('');
+const show=i=>{
+const f=F[i];
+svg.querySelectorAll('.sl').forEach((g,j)=>g.classList.toggle('on',j==i));
+info.innerHTML=`<h3><i style="background:${f.c}"></i>${f.n}</h3><p>${f.u?`${f.d} <a href="https://${f.u}" target="_blank" rel="noopener">${f.u}</a>`:'Coming soon.'}</p>`};
+svg.addEventListener('mouseover',e=>{const g=e.target.closest('.sl');if(g)show(+g.dataset.i)});
+svg.addEventListener('focusin',e=>{const g=e.target.closest('.sl');if(g)show(+g.dataset.i)});
+svg.addEventListener('click',e=>{const g=e.target.closest('.sl');if(g)show(+g.dataset.i)});
+svg.addEventListener('keydown',e=>{if(e.key=='Enter'||e.key==' '){const g=e.target.closest('.sl');if(g){e.preventDefault();show(+g.dataset.i)}}});
+show(0);
+}</script>
 </body>
 </html>
